@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Maryam! 🎂</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(180deg, #1a0026, #330033);
+      color: #ff66b2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      margin: 0;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #birthday-message {
+      display: none;
+      font-size: 1.6rem;
+      padding: 20px;
+      background: rgba(255, 204, 242, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 102, 178, 0.5);
+      max-width: 600px;
+      line-height: 1.5;
+      z-index: 2;
+    }
+
+    .fade-line {
+      opacity: 0;
+      transition: opacity 1s;
+      margin-bottom: 10px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      margin-right: 10px;
+      z-index: 2;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #ff3399;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 2;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #ff007f;
+    }
+
+    /* 🌟 Stars */
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: moveStar linear infinite;
+    }
+
+    @keyframes moveStar {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(100vh); opacity: 0; }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background-color: #ff3399;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Enter the password to unlock ✨</h1>
+  <input type="password" id="pass" placeholder="MM/DD">
+  <button onclick="checkPassword()">Submit</button>
+
+  <div id="birthday-message">
+    <div class="fade-line">🎂 Happy 17th Birthday, Maryam! 🎂</div>
+    <div class="fade-line">Rooh-Afza…💖</div>
+
+    <div class="fade-line">Happy Birthday! 🎉</div>
+    <div class="fade-line">I wish you so much happiness in your life. I feel so lucky to have you, and I hope today is as amazing and unforgettable as you are.</div>
+    <div class="fade-line">I’m truly grateful for every moment, every laugh, and every memory we share.</div>
+    <div class="fade-line">You inspire me more than you probably realize, and I deeply admire your kindness, your strength, and your beautiful heart.</div>
+    <div class="fade-line">You deserve all the love, happiness, and success this world has to offer—not just today, but every single day. 💖</div>
+
+    <div class="fade-line">Stay amazing as always 💫</div>
+    <div class="fade-line">Lots of love, bruh 🥳</div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    function checkPassword() {
+      const password = document.getElementById('pass').value;
+      if (password === "06/05") {
+        document.getElementById('birthday-message').style.display = "block";
+        fadeInLines();
+        startConfetti();
+        createStars();
+      } else {
+        alert("Oops! Wrong password 😜 Try 06/05!");
+      }
+    }
+
+    function fadeInLines() {
+      const lines = document.querySelectorAll('.fade-line');
+      lines.forEach((line, i) => {
+        setTimeout(() => {
+          line.style.opacity = 1;
+        }, i * 700);
+      });
+    }
+
+    function startConfetti() {
+      const container = document.getElementById('confetti');
+      for (let i = 0; i < 120; i++) {
+        const conf = document.createElement('div');
+        conf.classList.add('confetti-piece');
+        conf.style.left = Math.random() * window.innerWidth + 'px';
+        conf.style.animationDuration = 2 + Math.random() * 2 + 's';
+        container.appendChild(conf);
+      }
+    }
+
+    function createStars() {
+      for (let i = 0; i < 120; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.left = Math.random() * window.innerWidth + 'px';
+        star.style.animationDuration = 3 + Math.random() * 5 + 's';
+        star.style.opacity = Math.random();
+        document.body.appendChild(star);
+      }
+    }
+  </script>
+
+</body>
+  </html>
